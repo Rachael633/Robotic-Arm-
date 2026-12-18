@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "author": "robotic-arm- project",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "chip-pca9685", "id": "pca", "top": 20, "left": 220, "attrs": {} },
+    { "type": "wokwi-servo", "id": "knuckle", "top": -120, "left": 400, "attrs": {} },
+    { "type": "wokwi-servo", "id": "middle", "top": 80, "left": 400, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "pca:VCC", "red", [] ],
+    [ "esp:GND.1", "pca:GND", "black", [] ],
+    [ "esp:21", "pca:SDA", "green", [] ],
+    [ "esp:22", "pca:SCL", "blue", [] ],
+    [ "pca:PWM0", "knuckle:PWM", "orange", [] ],
+    [ "esp:5V", "knuckle:V+", "red", [] ],
+    [ "esp:GND.1", "knuckle:GND", "black", [] ],
+    [ "pca:PWM1", "middle:PWM", "orange", [] ],
+    [ "esp:5V", "middle:V+", "red", [] ],
+    [ "esp:GND.1", "middle:GND", "black", [] ]
+  ],
+  "dependencies": {}
+}

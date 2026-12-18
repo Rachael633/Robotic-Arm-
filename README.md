@@ -9,6 +9,7 @@ commands from your laptop.
 | Folder | What it is |
 |---|---|
 | [`firmware/test_finger/`](firmware/test_finger/test_finger.ino) | ESP32 code for the test finger |
+| [`sim/wokwi/`](sim/wokwi/README.md) | run the test finger in your browser with the Wokwi simulator, no hardware needed |
 
 ## What you need
 
